@@ -1,3 +1,4 @@
+import {artPath} from './artwork.js';
 import {createCard} from './export.js';
 import {tasks} from './data.js';
 import {availableDay, daysUntilNewYear, readProgress} from './calendar.js';
@@ -18,7 +19,7 @@ function render() {
   const grid = $('calendar');
   if (!grid.children.length) tasks.forEach((task, i) => {
     const day = i + 1, b = document.createElement('button'); b.type = 'button'; b.className = 'door'; b.dataset.day = day;
-    b.innerHTML = `<span class="day">${day}</span><img src="assets/illustrations/${String(day).padStart(2,'0')}.svg" alt="" width="160" height="170" loading="lazy"><span class="door-state"></span>`;
+    b.innerHTML = `<span class="day">${day}</span><img src="${artPath(day,true)}" alt="" width="160" height="170" loading="lazy"><span class="door-state"></span>`;
     b.addEventListener('click', () => openDay(day, b)); grid.append(b);
   });
   [...grid.children].forEach((b, i) => {
@@ -43,7 +44,7 @@ function openDay(day, button) {
   try { storage.setItem(key, JSON.stringify([...opened])); } catch { notice('Браузер не разрешил сохранить окошки. В этой вкладке они останутся открытыми.'); }
   render(); button.classList.add('opening'); setTimeout(()=>button.classList.remove('opening'),550);
   $('card-date').textContent = dateLabel(day); $('card-text').textContent = tasks[day-1].text;
-  $('card-art').src = `assets/illustrations/${String(day).padStart(2,'0')}.svg`; $('card-art').alt = tasks[day-1].alt;
+  $('card-art').src = artPath(day); $('card-art').alt = tasks[day-1].alt;
   $('story').className = `story ${day%3 === 0 ? 'wine' : day%3 === 1 ? 'green' : ''}`;
   $('save-fallback').hidden = true; blob = null; $('save').disabled = $('share').disabled = true;
   showModal(dialog); dialog.scrollTop = 0;
