@@ -13,8 +13,8 @@ function render() {
   const available = availableDay(new Date(), preview), count = daysUntilNewYear();
   $('count').textContent = count;
   const word = count % 10 === 1 && count % 100 !== 11 ? 'день' : count % 10 >= 2 && count % 10 <= 4 && !(count % 100 >= 12 && count % 100 <= 14) ? 'дня' : 'дней';
-  $('count-label').innerHTML = `${word} до<br>Нового года`;
-  $('availability').textContent = available === 0 ? 'Первое окошко откроется 1 декабря. А пока — просто выдохни.' : available === 31 ? 'Все маленькие радости теперь доступны. Возвращайся к ним в своём темпе.' : `Сегодня можно открыть ${available} декабря. Пропущенные окошки тоже ждут тебя.`;
+  $('count-label').textContent = word;
+  $('availability').textContent = available === 0 ? 'Первое окошко откроется 1 декабря. А пока — просто выдохни.' : available === 31 ? 'Все окошки открыты. Возвращайся к ним в своём темпе.' : `Сегодня можно открыть ${available} декабря. Пропущенные окошки тоже ждут тебя.`;
   const grid = $('calendar');
   if (!grid.children.length) tasks.forEach((task, i) => {
     const day = i + 1, b = document.createElement('button'); b.type = 'button'; b.className = 'door'; b.dataset.day = day;
@@ -36,7 +36,7 @@ for (const modal of [dialog, $('locked-dialog')]) {
 }
 function openDay(day, button) {
   if(day > availableDay(new Date(), preview)) {
-    $('locked-text').textContent = `Это окошко откроется ${dateLabel(day)} 2026 года в 00:00 по твоему времени. Маленькая радость уже ждёт — спешить не нужно.`;
+    $('locked-text').textContent = `Это окошко откроется ${dateLabel(day)} 2026 года в 00:00 по твоему времени. Это окошко пока хранит свой сюрприз. Спешить не нужно.`;
     showModal($('locked-dialog')); return;
   }
   selected = day; opened.add(day);
@@ -63,7 +63,7 @@ function fallback(download = false){
 async function sendFile(save){
   if(!blob)return;const file=fileForShare();
   if(navigator.canShare?.({files:[file]})){
-    try{await navigator.share({files:[file],title:'Дожить до Нового года'});return;}catch(error){if(error.name==='AbortError')return;}
+    try{await navigator.share({files:[file],title:'Маленькие радости декабря'});return;}catch(error){if(error.name==='AbortError')return;}
   }
   fallback(save);notice(save?'Карточка готова. Если загрузка не началась, сохрани изображение ниже.':'Системная отправка недоступна. Сохрани карточку и отправь её из Фото.');
 }
