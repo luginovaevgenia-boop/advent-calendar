@@ -87,3 +87,6 @@ Calendar covers never show task art, even after opening. A small line-drawn bow 
 
 ## Christmas lighting
 Homepage tree SVG has 21 warm pinpoint lights with soft radial halos and staggered 3.4–5.6 second opacity cycles. Page garland bulbs use a restrained 4.8 second halo pulse. No geometry or copy moves. Both SVGs own their animation rules and use prefers-reduced-motion to disable animation while retaining static warm light. No scripts, requests, or animation libraries are required.
+
+## Approved triangular painted homepage tree
+Homepage uses assets/hero-tree.svg: a textured naive gouache tree matching the cat illustrations, narrow at top and broad at bottom, burgundy bows and nineteen warm lamps. SVG packages the optimized local painting with precisely aligned opacity-animated halos; reduced motion gives static glow. build.mjs keeps this asset external for fast initial HTML loading. Countdown numeral alone now uses Handwriting, while caption and day unit retain Body. Home-screen icons/favicon and assets/tree-bows.svg retain the earlier tree.
