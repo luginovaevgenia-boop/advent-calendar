@@ -81,3 +81,6 @@ User supplied real cat references. All 30 cat scenes use a schematic black tuxed
 Утверждена рисованная серия: крупные неровные формы, сухая гуашь/линогравюра, минимум деталей, бумажная фактура. Персонаж — чёрная кошка автора с узким белым пятнышком на носу, белыми подбородком, грудкой, рукавичками и кончиком хвоста. Календарь и экспорт используют одни и те же локальные WebP. Домашняя страница не меняется.
 
 Финальная фраза «Пусть в конце этого года останется немного места для тебя» набрана Marck Script, как главный заголовок; сохраняются центрирование и бордовое выделение «для тебя».
+
+## Closed gift covers — current calendar contract
+Calendar covers never show task art, even after opening. A small line-drawn bow or star sits above a large centered Marck Script date. style.css --type-day owns its responsive scale; the same Handwriting font is used in the title and tasks. Status remains a separate bottom row. Full personalized cat illustrations are revealed only in the dialog and exported PNG.

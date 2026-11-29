@@ -19,7 +19,8 @@ function render() {
   const grid = $('calendar');
   if (!grid.children.length) tasks.forEach((task, i) => {
     const day = i + 1, b = document.createElement('button'); b.type = 'button'; b.className = 'door'; b.dataset.day = day;
-    b.innerHTML = `<span class="day">${day}</span><img src="${artPath(day,true)}" alt="" width="160" height="170" loading="lazy"><span class="door-state"></span>`;
+    const ornament = day % 2 ? '<path d="M16 12C1-2 0 19 16 12C32-2 32 19 16 12M15 13Q12 21 10 25M17 13Q20 21 22 25"/>' : '<path d="M16 3Q17 12 26 14Q17 16 16 25Q15 16 6 14Q15 12 16 3Z"/>';
+    b.innerHTML = `<svg class="door-ornament" viewBox="0 0 32 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${ornament}</svg><span class="day">${day}</span><span class="door-state"></span>`;
     b.addEventListener('click', () => openDay(day, b)); grid.append(b);
   });
   [...grid.children].forEach((b, i) => {
