@@ -14,7 +14,7 @@ function render() {
   $('count').textContent = count;
   const word = count % 10 === 1 && count % 100 !== 11 ? 'день' : count % 10 >= 2 && count % 10 <= 4 && !(count % 100 >= 12 && count % 100 <= 14) ? 'дня' : 'дней';
   $('count-label').textContent = word;
-  $('availability').textContent = available === 0 ? 'Первое окошко откроется 1 декабря. А пока — просто выдохни.' : available === 31 ? 'Все окошки открыты. Возвращайся к ним в своём темпе.' : `Сегодня можно открыть ${available} декабря. Пропущенные окошки тоже ждут тебя.`;
+  $('availability').textContent = available === 0 ? 'Первое окошко откроется 1 декабря.' : available === 31 ? 'Все окошки открыты. Возвращайся к ним в своём темпе.' : `Сегодня можно открыть ${available} декабря. Пропущенные окошки тоже ждут тебя.`;
   const grid = $('calendar');
   if (!grid.children.length) tasks.forEach((task, i) => {
     const day = i + 1, b = document.createElement('button'); b.type = 'button'; b.className = 'door'; b.dataset.day = day;
