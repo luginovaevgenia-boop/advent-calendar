@@ -12,6 +12,6 @@ writeFileSync('assets/favicon.svg',icon);
 const image=await loadImage(Buffer.from(icon));
 for(const size of [180,512]){
  const c=createCanvas(size,size),ctx=c.getContext('2d');ctx.drawImage(image,0,0,size,size);
- writeFileSync(`assets/${size===180?'apple-touch-icon-v2.png':'icon-preview.png'}`,c.toBuffer('image/png'));
+ writeFileSync(`assets/${size===180?'apple-touch-icon-v3.png':'icon-preview.png'}`,c.toBuffer('image/png'));
  if(size===180)writeFileSync('assets/apple-touch-icon.png',c.toBuffer('image/png'));
 }
