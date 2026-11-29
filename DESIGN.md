@@ -84,3 +84,6 @@ User supplied real cat references. All 30 cat scenes use a schematic black tuxed
 
 ## Closed gift covers — current calendar contract
 Calendar covers never show task art, even after opening. A small line-drawn bow or star sits above a large centered Marck Script date. style.css --type-day owns its responsive scale; the same Handwriting font is used in the title and tasks. Status remains a separate bottom row. Full personalized cat illustrations are revealed only in the dialog and exported PNG.
+
+## Christmas lighting
+Homepage tree SVG has 21 warm pinpoint lights with soft radial halos and staggered 3.4–5.6 second opacity cycles. Page garland bulbs use a restrained 4.8 second halo pulse. No geometry or copy moves. Both SVGs own their animation rules and use prefers-reduced-motion to disable animation while retaining static warm light. No scripts, requests, or animation libraries are required.
