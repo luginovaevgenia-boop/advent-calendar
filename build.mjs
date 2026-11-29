@@ -11,5 +11,5 @@ let js=['data.js','calendar.js','artwork.js','export.js','app.js'].map(f=>{
  return s;
 }).join('\n');
 let html=read('index.source.html').replace('<link rel="stylesheet" href="style.css">',`<style>${css}</style>`).replace(/<link rel="preload"[^>]+>/,'').replace('<script type="module" src="app.js"></script>',`<script type="module">${js}</script>`);
-html=html.replace(/(src|href)="(assets\/[^\"]+)"/g,(_,attr,path)=>`${attr}="${path==='assets/hero-tree.svg'?path:uri(path)}"`);
+html=html.replace(/(src|href)="(assets\/[^\"]+)"/g,(_,attr,path)=>`${attr}="${path.startsWith('assets/hero-tree.svg')?path:uri(path)}"`);
 writeFileSync('dist/index.html',html);writeFileSync('standalone.html',html);

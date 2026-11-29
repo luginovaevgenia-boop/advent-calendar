@@ -90,3 +90,6 @@ Homepage tree SVG has 21 warm pinpoint lights with soft radial halos and stagger
 
 ## Approved triangular painted homepage tree
 Homepage uses assets/hero-tree.svg: a textured naive gouache tree matching the cat illustrations, narrow at top and broad at bottom, burgundy bows and nineteen warm lamps. SVG packages the optimized local painting with precisely aligned opacity-animated halos; reduced motion gives static glow. build.mjs keeps this asset external for fast initial HTML loading. Countdown numeral alone now uses Handwriting, while caption and day unit retain Body. Home-screen icons/favicon and assets/tree-bows.svg retain the earlier tree.
+
+## Transparent tree and slightly denser snow
+Tree painting keeps alpha transparency outside the branch silhouette, so no paper rectangle appears inside the hero card. Nineteen aligned animated lamps are retained. Snow increases from 20 to 34 small flakes, 2–4px, retaining slow movement, subdued opacity and reduced-motion exclusion. Hero image URL is versioned to refresh the previous opaque artwork.

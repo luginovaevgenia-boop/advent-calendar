@@ -72,5 +72,5 @@ async function sendFile(save){
 $('save').onclick=()=>sendFile(true);$('share').onclick=()=>sendFile(false);
 window.addEventListener('storage',e=>{if(e.key===key){opened=readProgress(storage,key);render();}});
 window.addEventListener('focus',render);document.addEventListener('visibilitychange',()=>{if(!document.hidden)render();});setInterval(render,1000);
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches)for(let i=0;i<20;i++){const f=document.createElement('i');f.className='flake';f.style.left=`${(i*47)%100}%`;f.style.animationDelay=`-${i*1.7}s`;f.style.animationDuration=`${17+i%9}s`;document.querySelector('.snow').append(f);}
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)for(let i=0;i<34;i++){const f=document.createElement('i');f.className='flake';f.style.width=f.style.height=`${2+i%3}px`;f.style.left=`${(i*47)%100}%`;f.style.animationDelay=`-${i*1.7}s`;f.style.animationDuration=`${17+i%9}s`;document.querySelector('.snow').append(f);}
 render();
