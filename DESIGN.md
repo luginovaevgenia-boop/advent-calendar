@@ -93,3 +93,6 @@ Homepage uses assets/hero-tree.svg: a textured naive gouache tree matching the c
 
 ## Transparent tree and slightly denser snow
 Tree painting keeps alpha transparency outside the branch silhouette, so no paper rectangle appears inside the hero card. Nineteen aligned animated lamps are retained. Snow increases from 20 to 34 small flakes, 2–4px, retaining slow movement, subdued opacity and reduced-motion exclusion. Hero image URL is versioned to refresh the previous opaque artwork.
+
+## Diagonal header garland
+User marked a rising diagonal in the top-left corner of the homepage. Only `.corner-garland` in style.css uses `transform-origin:50% 50%` and `translate(-38%,80%) rotate(-25deg)`. Its original normal-flow box is retained so all copy and page sections keep their positions. Other garlands, illustrations, task cards, exports and approved texts remain unchanged. Keep the diagonal clear of the header date and hero text at narrow and wide viewports.
