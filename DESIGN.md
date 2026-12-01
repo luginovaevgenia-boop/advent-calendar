@@ -99,3 +99,6 @@ Task dialog has one primary button «Сохранить изображение»
 
 ## Mirror-symmetric card stripes
 Dialog wrapping uses 21 equal alternating vertical bands, dark at both edges. PNG export uses the same 21-band count, with mirrored rounded integer boundaries across 1080px. Centered artwork and cream panel positions are unchanged.
+
+## Real-cat upper-lip markings
+All current painted scenes live in assets/painted-v2. Below the existing white nose blaze, the cat has two small upright/diagonal off-white fur wedges hugging the lower side edges of the black nose, with a slim dark philtrum between them. They match the real cat photo; do not render them as horizontal detached moustache strokes. Existing white chin, chest, mittens and tail tip remain. A reflected cat carries the same marking. Original scenes remain archived in assets/painted.
