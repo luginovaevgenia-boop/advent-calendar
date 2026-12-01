@@ -93,3 +93,9 @@ Homepage uses assets/hero-tree.svg: a textured naive gouache tree matching the c
 
 ## Transparent tree and slightly denser snow
 Tree painting keeps alpha transparency outside the branch silhouette, so no paper rectangle appears inside the hero card. Nineteen aligned animated lamps are retained. Snow increases from 20 to 34 small flakes, 2–4px, retaining slow movement, subdued opacity and reduced-motion exclusion. Hero image URL is versioned to refresh the previous opaque artwork.
+
+## Single image-saving action
+Task dialog has one primary button «Сохранить изображение», formerly «Поделиться», retaining the former share action and its image/download-link fallback. Previous separate save action removed at user request. Back-to-calendar remains. Preparing export only disables this single primary action.
+
+## Mirror-symmetric card stripes
+Dialog wrapping uses 21 equal alternating vertical bands, dark at both edges. PNG export uses the same 21-band count, with mirrored rounded integer boundaries across 1080px. Centered artwork and cream panel positions are unchanged.

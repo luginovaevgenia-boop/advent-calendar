@@ -47,10 +47,10 @@ function openDay(day, button) {
   $('card-date').textContent = dateLabel(day); $('card-text').textContent = tasks[day-1].text;
   $('card-art').src = artPath(day); $('card-art').alt = tasks[day-1].alt;
   $('story').className = `story ${day%3 === 0 ? 'wine' : day%3 === 1 ? 'green' : ''}`;
-  $('save-fallback').hidden = true; blob = null; $('save').disabled = $('share').disabled = true;
+  $('save-fallback').hidden = true; blob = null; $('share').disabled = true;
   showModal(dialog); dialog.scrollTop = 0;
   const version = ++exportVersion;
-  createCard(day).then(result => { if(version !== exportVersion) return; blob=result; $('save').disabled=$('share').disabled=false; }).catch(()=>{if(version===exportVersion){notice('Не удалось подготовить картинку. Закрой карточку и попробуй ещё раз.');}});
+  createCard(day).then(result => { if(version !== exportVersion) return; blob=result; $('share').disabled=false; }).catch(()=>{if(version===exportVersion){notice('Не удалось подготовить картинку. Закрой карточку и попробуй ещё раз.');}});
 }
 $('close').onclick = $('back').onclick = () => closeModal(dialog);
 $('locked-close').onclick = () => closeModal($('locked-dialog'));
@@ -62,14 +62,14 @@ function fallback(download = false){
   if(download)$('download-link').click();
   $('save-fallback').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'nearest'});
 }
-async function sendFile(save){
+async function sendFile(){
   if(!blob)return;const file=fileForShare();
   if(navigator.canShare?.({files:[file]})){
     try{await navigator.share({files:[file],title:'Маленькие радости декабря'});return;}catch(error){if(error.name==='AbortError')return;}
   }
-  fallback(save);notice(save?'Карточка готова. Если загрузка не началась, сохрани изображение ниже.':'Системная отправка недоступна. Сохрани карточку и отправь её из Фото.');
+  fallback(false);notice('Изображение готово. Нажми «Скачать PNG» или сохрани картинку ниже долгим нажатием.');
 }
-$('save').onclick=()=>sendFile(true);$('share').onclick=()=>sendFile(false);
+$('share').onclick=()=>sendFile();
 window.addEventListener('storage',e=>{if(e.key===key){opened=readProgress(storage,key);render();}});
 window.addEventListener('focus',render);document.addEventListener('visibilitychange',()=>{if(!document.hidden)render();});setInterval(render,1000);
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)for(let i=0;i<34;i++){const f=document.createElement('i');f.className='flake';f.style.width=f.style.height=`${2+i%3}px`;f.style.left=`${(i*47)%100}%`;f.style.animationDelay=`-${i*1.7}s`;f.style.animationDuration=`${17+i%9}s`;document.querySelector('.snow').append(f);}

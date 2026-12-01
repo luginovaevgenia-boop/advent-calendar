@@ -11,7 +11,7 @@ export async function createCard(day) {
   const bg='#fbf4e7', fg='#244638';
   ctx.fillStyle=bg;ctx.fillRect(0,0,1080,1920);
   ctx.fillStyle=day%2?'#9e4632':'#526742';
-  for(let x=0;x<1080;x+=110)ctx.fillRect(x,0,48,1920);
+  for(let band=0;band<21;band+=2){const left=Math.round(band*1080/21),right=Math.round((band+1)*1080/21);ctx.fillRect(left,0,right-left,1920);}
   ctx.beginPath();ctx.roundRect(60,60,960,1800,64);ctx.fillStyle=bg;ctx.fill();ctx.strokeStyle='#9e4632';ctx.lineWidth=2;ctx.stroke();
   let seed=day;for(let n=0;n<9000;n++){seed=(seed*16807)%2147483647;const x=seed%1080;seed=(seed*16807)%2147483647;ctx.fillStyle=n%2?'#ffffff09':'#00000006';ctx.fillRect(x,seed%1920,2,2);}
   ctx.textAlign='center';ctx.fillStyle=fg;ctx.font='25px Body';ctx.fillText('МАЛЕНЬКИЕ РАДОСТИ ДЕКАБРЯ',540,166);
