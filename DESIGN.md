@@ -106,3 +106,7 @@ All current painted scenes live in assets/painted-v2. Below the existing white n
 Day 3 sweater correction: cream-and-charcoal striped fabric continues across the entire chest behind the toy fir. Only the toy and background stay green. artwork.js selects 03-sweater.webp and matching thumbnail to bypass the cached earlier version.
 
 Full sweater audit: all 31 scenes checked at enlarged size. Day 19 had another unstriped olive chest panel behind the middle candle; corrected to cream striped knit while preserving the small golden flame halos. Days 3 and 19 use the corrected -sweater asset variants. Remaining 29 sweaters have no comparable color-fill error.
+
+Home-screen instruction now covers Safari and Google Chrome on iPhone. Both use the Share menu; recognize «На экран Домой» / «Добавить на главный экран», then confirm «Добавить». Existing iPhone-only scope retained unless user requests Android. Steps checked against official Chrome Help, answer 15085120 (iOS).
+
+User confirmed both platforms: home-screen guide now has a general phone heading and separate iPhone (Safari/Chrome Share menu) and Android (Chrome three-dot menu) paragraphs. Android mentions both Add-to-home-screen and Install/create-shortcut menu variants. No installation, offline or notification capability is promised.
