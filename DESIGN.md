@@ -104,3 +104,5 @@ Dialog wrapping uses 21 equal alternating vertical bands, dark at both edges. PN
 All current painted scenes live in assets/painted-v2. Below the existing white nose blaze, the cat has two small upright/diagonal off-white fur wedges hugging the lower side edges of the black nose, with a slim dark philtrum between them. They match the real cat photo; do not render them as horizontal detached moustache strokes. Existing white chin, chest, mittens and tail tip remain. A reflected cat carries the same marking. Original scenes remain archived in assets/painted.
 
 Day 3 sweater correction: cream-and-charcoal striped fabric continues across the entire chest behind the toy fir. Only the toy and background stay green. artwork.js selects 03-sweater.webp and matching thumbnail to bypass the cached earlier version.
+
+Full sweater audit: all 31 scenes checked at enlarged size. Day 19 had another unstriped olive chest panel behind the middle candle; corrected to cream striped knit while preserving the small golden flame halos. Days 3 and 19 use the corrected -sweater asset variants. Remaining 29 sweaters have no comparable color-fill error.
