@@ -102,3 +102,5 @@ Dialog wrapping uses 21 equal alternating vertical bands, dark at both edges. PN
 
 ## Real-cat upper-lip markings
 All current painted scenes live in assets/painted-v2. Below the existing white nose blaze, the cat has two small upright/diagonal off-white fur wedges hugging the lower side edges of the black nose, with a slim dark philtrum between them. They match the real cat photo; do not render them as horizontal detached moustache strokes. Existing white chin, chest, mittens and tail tip remain. A reflected cat carries the same marking. Original scenes remain archived in assets/painted.
+
+Day 3 sweater correction: cream-and-charcoal striped fabric continues across the entire chest behind the toy fir. Only the toy and background stay green. artwork.js selects 03-sweater.webp and matching thumbnail to bypass the cached earlier version.
